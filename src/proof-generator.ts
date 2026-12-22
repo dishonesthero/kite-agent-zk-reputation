@@ -17,6 +17,15 @@ export interface ZKReputationPayload {
 
 /**
  * Helper utilities for building zero-knowledge reputation proofs on Kite Chain.
+ *
+ * Example:
+ * ```ts
+ * const generator = new ProofGenerator();
+ * const nullifier = generator.generateDeterministicNullifier(agentAddress, salt);
+ * if (!generator.validateScoreRange(score)) {
+ *   throw new Error("credit score out of range");
+ * }
+ * ```
  */
 export class ProofGenerator {
   /**
