@@ -2,6 +2,9 @@ import crypto from 'crypto';
 
 export class SignatureGuard {
   public static verifyConstantTime(a: string, b: string): boolean {
+    if (a.length === 0 || b.length === 0) {
+      return false;
+    }
     if (a.length !== b.length) {
       return false;
     }
