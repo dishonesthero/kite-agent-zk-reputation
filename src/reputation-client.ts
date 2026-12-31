@@ -33,9 +33,18 @@ export class KiteAgentZKReputationClient {
    * @param creditScore - Reputation score in the inclusive range [600, 1000].
    * @param secretSalt - Caller-held secret used to derive the deterministic nullifier.
    * @returns The prepared payload containing the agent address, score, and nullifier.
+   * @throws {Error} If `agentAddress` or `secretSalt` is empty/whitespace-only.
    * @throws {Error} If `creditScore` is outside the valid bounds (600-1000).
    */
   public preparePayload(agentAddress: string, creditScore: bigint, secretSalt: string): ZKReputationPayload {
+    if (agentAddress.trim().length === 0) {
+      throw new Error("Agent address must not be empty");
+    }
+
+    if (secretSalt.trim().length === 0) {
+      throw new Error("Secret salt must not be empty");
+    }
+
     if (!this.generator.validateScoreRange(creditScore)) {
       throw new Error("Credit score out of valid bounds (600-1000)");
     }
