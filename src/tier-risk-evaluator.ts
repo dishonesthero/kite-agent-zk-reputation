@@ -13,6 +13,12 @@ export interface CreditPolicy {
 
 export class TierRiskEvaluator {
   public static evaluatePolicy(creditScore: bigint): CreditPolicy {
+    if (creditScore < 0n) {
+      throw new RangeError(
+        `creditScore must be non-negative, received ${creditScore.toString()}`,
+      );
+    }
+
     if (creditScore >= 950n) {
       return {
         tier: CreditTier.Platinum,
