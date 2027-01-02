@@ -37,13 +37,8 @@ export class KiteAgentZKReputationClient {
    * @throws {Error} If `creditScore` is outside the valid bounds (600-1000).
    */
   public preparePayload(agentAddress: string, creditScore: bigint, secretSalt: string): ZKReputationPayload {
-    if (agentAddress.trim().length === 0) {
-      throw new Error("Agent address must not be empty");
-    }
-
-    if (secretSalt.trim().length === 0) {
-      throw new Error("Secret salt must not be empty");
-    }
+    this.requireNonEmpty(agentAddress, "Agent address must not be empty");
+    this.requireNonEmpty(secretSalt, "Secret salt must not be empty");
 
     if (!this.generator.validateScoreRange(creditScore)) {
       throw new Error("Credit score out of valid bounds (600-1000)");
@@ -55,5 +50,18 @@ export class KiteAgentZKReputationClient {
       creditScore,
       nullifier,
     };
+  }
+
+  /**
+   * Ensures a string input contains at least one non-whitespace character.
+   *
+   * @param value - The string to validate.
+   * @param message - Error message thrown when the value is empty/whitespace-only.
+   * @throws {Error} If `value` is empty or whitespace-only.
+   */
+  private requireNonEmpty(value: string, message: string): void {
+    if (value.trim().length === 0) {
+      throw new Error(message);
+    }
   }
 }
